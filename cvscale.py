@@ -160,7 +160,7 @@ def build_features(tr_idx, te_idx):
 # 7. Model factory functions (fit on train, return probabilities)
 # ---------------------------------------------------------
 def fit_predict_rf(Xa, ya, Xb):
-    m = RandomForestClassifier(n_estimators=300, min_samples_leaf=2,
+    m = RandomForestClassifier(n_estimators=100, min_samples_leaf=2,
                                class_weight="balanced", random_state=42, n_jobs=-1)
     m.fit(Xa, ya)
     return m.predict_proba(Xb)[:, 1], m
